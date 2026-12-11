@@ -1,0 +1,28 @@
+[project]
+name = "Pac-Man"
+version = "0.0.1"
+requires-python = ">3.10"
+
+dependencies = [
+    "flake8>=7.3.0",
+    "mazegenerator",
+    "mypy>=2.1.0",
+    "pydantic>=2.13.4",
+    "pygame>=2.6.1",
+    "pyinstaller>=6.22.2",
+]
+
+[tool.uv.sources]
+mazegenerator = { path = "mazegenerator-2.1.0-py3-none-any.whl" }
+
+[tool.mypy]
+explicit_package_bases = true
+
+[[tool.mypy.overrides]]
+module = "mazegenerator.*"
+ignore_missing_imports = true
+
+[dependency-groups]
+dev = [
+    "pyinstaller>=6.22.2",
+]
